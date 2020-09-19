@@ -1,1 +1,1 @@
-Welcome to the Infra-Openstack-install wiki!
+Welcome to the [Infra] Openstack wiki!
