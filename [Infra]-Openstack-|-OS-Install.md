@@ -11,7 +11,6 @@
 ### Serial 통신을 통하여 OS 설치 ( 사용한 시리얼통신 프로그램 : Terra Term )
 - V-raptor에 OS를 새로 설치하기 위해서는 시리얼 통신을 할 필요가 있음
 > V-raptor의 전원을 킨 후 esc를 눌러 바이오스로 진입한 다음 Boot Manager 선택
-![1](https://user-images.githubusercontent.com/66814895/93427865-7dd6dd80-f8f9-11ea-9fa5-4f712f18de4e.png)<br><br><br>
 준비한 부팅USB를 선택하여 부팅<br>
 ![2](https://user-images.githubusercontent.com/66814895/93427531-ebced500-f8f8-11ea-8f89-41611be4a4d2.png)<br><br><br>
 Install Ubuntu Server를 선택하여 OS설치 시작<br>
@@ -28,7 +27,7 @@ Hostname, user 등 설정<br>
 ![8](https://user-images.githubusercontent.com/66814895/93427854-7adbed00-f8f9-11ea-94ea-8e11bead8d5b.png)<br><br><br>
 디스크 파티셔닝 - 디폴트 설정을 사용하여 디스크 파티셔닝<br>
 ![9](https://user-images.githubusercontent.com/66814895/93427858-7b748380-f8f9-11ea-92b2-4d65a2a9901a.png)<br><br><br>
-보안 업데이트 설정 - 네트워크가 설정되어있으면 자동설치 진행
+보안 업데이트 설정 - 네트워크가 설정되어있으면 자동설치 진행<br>
 ![10](https://user-images.githubusercontent.com/66814895/93427861-7ca5b080-f8f9-11ea-9cfc-e971b44bce1e.png)<br><br><br>
 설치 완료<br>
 진행되는 패키지 설치에서 아무것도 설치 X (자동으로 Openssh 설치하면 나중에 패키지 설치할 시 오류 발생)<br>
