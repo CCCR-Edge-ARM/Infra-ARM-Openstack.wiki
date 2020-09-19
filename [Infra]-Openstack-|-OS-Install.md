@@ -8,7 +8,7 @@
 
 - V-raptor에 PCIe 확장카드 연결 후 부팅USB 삽입
 
-### Serial 통신을 통하여 OS 설치 ( 사용한 시리얼통신 프로그램 : Terra Term )
+### Serial 통신을 통하여 OS 설치 ( 윈도우 - 사용한 시리얼통신 프로그램 : Terra Term )
 - V-raptor에 OS를 새로 설치하기 위해서는 시리얼 통신을 할 필요가 있음
 > V-raptor의 전원을 킨 후 esc를 눌러 바이오스로 진입한 다음 Boot Manager 선택
 준비한 부팅USB를 선택하여 부팅<br>
