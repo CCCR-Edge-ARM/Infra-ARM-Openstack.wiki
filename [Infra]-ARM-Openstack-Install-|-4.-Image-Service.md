@@ -12,7 +12,7 @@ MariaDB [(none)]> GRANT ALL PRIVILEGES ON glance.* TO 'glance'@'%' IDENTIFIED BY
 MariaDB [(none)]> FLUSH PRIVILEGES;
 MariaDB [(none)]> exit
 ```
-![1](https://user-images.githubusercontent.com/66814895/93975761-e10db780-fdb2-11ea-9cd1-eb885d34d288.png)
+![1](https://user-images.githubusercontent.com/66814895/93977783-f9330600-fdb5-11ea-8e0a-b0ad30e1965f.png)
 ### 2) Glance 사용자, 서비스, 엔드포인트 생성 및 권한 설정
 ```bash
 # admin 계정으로 접속
