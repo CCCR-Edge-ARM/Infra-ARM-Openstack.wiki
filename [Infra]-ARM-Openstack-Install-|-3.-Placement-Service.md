@@ -12,7 +12,8 @@ MariaDB [(none)]> GRANT ALL PRIVILEGES ON placement.* TO 'placement'@'%' IDENTIF
 MariaDB [(none)]> FLUSH PRIVILEGES;
 MariaDB [(none)]> exit
 ```
-![1](https://user-images.githubusercontent.com/66814895/93973696-9a6a8e00-fdaf-11ea-944c-a89174ade59b.png)
+![1](https://user-images.githubusercontent.com/66814895/93977727-e0c2eb80-fdb5-11ea-874c-fb794ca7fa4d.png)
+
 ### 2) Placement 사용자, 서비스, 엔드포인트 생성 및 권한 설정
 ```bash
 # admin 계정으로 접속
