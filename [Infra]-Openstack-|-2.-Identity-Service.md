@@ -1,13 +1,15 @@
 # Identity Service 
 - Identity service : 인증, 권한을 관리하고 서비스 카탈로그를 제공하는 통일된 하나의 포인트를 제공 <br>
   Openstack의 서비스 및 리소스를 사용하려면 Identity Service(Keystone)을 통해 인증을 받아야 사용 가능
+### root 계정으로 진행
+### 모든 비밀번호는 stack
 ### 1) DB 생성
 ```bash
 $ mysql
 
 MariaDB [(none)]> CREATE DATABASE keystone;
-MariaDB [(none)]> GRANT ALL PRIVILEGES ON keystone.* TO 'keystone'@'localhost' IDENTIFIED BY 'dkagh1';
-MariaDB [(none)]> GRANT ALL PRIVILEGES ON keystone.* TO 'keystone'@'%' IDENTIFIED BY 'dkagh1.';
+MariaDB [(none)]> GRANT ALL PRIVILEGES ON keystone.* TO 'keystone'@'localhost' IDENTIFIED BY 'stack';
+MariaDB [(none)]> GRANT ALL PRIVILEGES ON keystone.* TO 'keystone'@'%' IDENTIFIED BY 'stack';
 MariaDB [(none)]> FLUSH PRIVILEGES;
 MariaDB [(none)]> exit
 ```
@@ -21,7 +23,7 @@ $ vi /etc/keystone/keystone.conf
 ...
 [database]
 
-connection = mysql+pymysql://keystone:dkagh1.@controller/keystone
+connection = mysql+pymysql://keystone:stack@controller/keystone
 ```
 ![2](https://user-images.githubusercontent.com/66814895/93970933-0b0eac00-fdaa-11ea-8285-5f4663e08c94.png)
 ```
@@ -41,7 +43,7 @@ $ keystone-manage credential_setup --keystone-user keystone --keystone-group key
 ```
 ### 5) Keystone 부트스트래핑
 ```bash
-$ keystone-manage bootstrap --bootstrap-password dkagh1.\
+$ keystone-manage bootstrap --bootstrap-password stack\
   --bootstrap-admin-url http://controller:5000/v3/ \
   --bootstrap-internal-url http://controller:5000/v3/ \
   --bootstrap-public-url http://controller:5000/v3/ \
@@ -62,7 +64,7 @@ $ service apache2 restart
 ### 7) Admin 계정 구성
 ```bash
 $ export OS_USERNAME=admin
-$ export OS_PASSWORD=dkagh1.
+$ export OS_PASSWORD=stack
 $ export OS_PROJECT_NAME=admin
 $ export OS_USER_DOMAIN_NAME=Default
 $ export OS_PROJECT_DOMAIN_NAME=Default
@@ -132,7 +134,7 @@ export OS_PROJECT_DOMAIN_NAME=Default
 export OS_USER_DOMAIN_NAME=Default
 export OS_PROJECT_NAME=admin
 export OS_USERNAME=admin
-export OS_PASSWORD=dkagh1.
+export OS_PASSWORD=stack
 export OS_AUTH_URL=http://controller:5000/v3
 export OS_IDENTITY_API_VERSION=3
 export OS_IMAGE_API_VERSION=2
@@ -152,7 +154,7 @@ export OS_PROJECT_DOMAIN_NAME=Default
 export OS_USER_DOMAIN_NAME=Default
 export OS_PROJECT_NAME=myproject
 export OS_USERNAME=myuser
-export OS_PASSWORD=dkagh1.
+export OS_PASSWORD=stack
 export OS_AUTH_URL=http://controller:5000/v3
 export OS_IDENTITY_API_VERSION=3
 export OS_IMAGE_API_VERSION=2
@@ -162,7 +164,7 @@ export OS_IMAGE_API_VERSION=2
 # . myuser-openrc 을 통하여 myuser 계정 접속 가능
 $ . myuser-openrc
 ```
-
+- openstack 토큰 확인
 ```
 $ openstack token issue
 ```
