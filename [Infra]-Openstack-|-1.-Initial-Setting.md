@@ -1,6 +1,7 @@
 # Openstack initial setting
 ## 1. Controller Node - V-raptor
-### root 계정으로 진행
+- root 계정으로 진행
+- 모든 비밀번호는 stack
 ### 1) Network Setting
 ```bash
 $ vi /etc/netplan/01-netcfg.yaml
