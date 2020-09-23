@@ -120,6 +120,10 @@ $ su -s /bin/sh -c "nova-manage cell_v2 map_cell0" nova
 $ su -s /bin/sh -c "nova-manage cell_v2 create_cell --name=cell1 --verbose" nova
 
 # nova database 구성
+# 무시) /usr/lib/python3/dist-packages/pymysql/cursors.py:165: Warning: (1831, 'Duplicate index `block_device_mapping_instance_uuid_virtual_name_device_name_idx`. This is deprecated and will be disallowed in a future release')
+#  result = self._query(query)
+# /usr/lib/python3/dist-packages/pymysql/cursors.py:165: Warning: (1831, 'Duplicate index `uniq_instances0uuid`. This is deprecated and will be disallowed in a future release')
+#  result = self._query(query)
 $ su -s /bin/sh -c "nova-manage db sync" nova
 
 # nova cell0와 cell1이 등록 되었는지 확인
@@ -191,20 +195,42 @@ password = stack
 
 ```
 ### 2) Compute Node 가상화 지원 확인
-```bash
-# compute Node가 가상 머신에 대한 하드웨어 가속을 지원하는지 확인
-$ egrep -c '(vmx|svm)' /proc/cpuinfo
-# 결과값이 1보다 커야 가상머신 생성 가능
+>```bash
+># compute Node가 가상 머신에 대한 하드웨어 가속을 지원하는지 확인
+>$ egrep -c '(vmx|svm)' /proc/cpuinfo
+># 결과값이 1보다 커야 가상머신 생성 가능
+>
+># 결과값이 0일때
+>$ vi /etc/nova/nova-compute.conf
+>
+>[libvirt]
+>...
+>virt_type = qemu
+>```
 
-# 결과값이 0일때
-$ vi /etc/nova/nova-compute.conf
+[Openstack 가상화 타입 확인](https://docs.openstack.org/nova/latest/user/support-matrix.html)
+- arm64(aarch64)는 amdx86_64와 다르기 때문에 하드웨어 가속 확인 명령어가 작동하지 않음
+- Openstack에서 가상화 타입 확인을 해보면 Libvirt QEMU는 amdx86_64만 지원, Libvirt KVM은 amdx86_64, arm64(aarch64) 둘다 지원 하므로서 
+nova-compute.conf에서 virt_type을 kvm으로 설정 해주어야함
 
-[libvirt]
-...
-virt_type = qemu
+> virt_type = qemu 로 설정하고 인스턴스 생성할 시 오류 발생
+>```
+>nova-compute.log 파일 내용중
+>...
+>Failed to build and run instance: libvirt.libvirtError: unsupported configuration: CPU mode 'host-passthrough' for aarch64 qemu domain on aarch64 host >is not supported by hypervisor
+>...
+>WARNING nova.virt.libvirt.driver [-] The libvirt driver is not tested on qemu/aarch64 by the OpenStack project and thus its quality can not be ensured.
+>For more information, see: https://docs.openstack.org/nova/latest/user/support-matrix.html
+>```
+>위의 버그문이 생성되면서 인스턴스 생성이 실패함
+- kvm 설치
 ```
-> 라즈베리파이의 하드웨어 가상화 지원을 활성화 해야함
-> 라즈베리파이는 바이오스 자체가 없어 운영체제를 수정하여 실행시키는 방식으로 가상화 지원을 활성화 해야하는것으로 보임
+$ sudo apt-get install qemu-kvm libvirt-bin virtinst bridge-utils cpu-checker
+
+$ sudo adduser $USER kvm
+
+$ kvm-ok
+
 ### 5) Nova 재시작
 ```bash
 $ service nova-compute restart
