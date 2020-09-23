@@ -13,7 +13,7 @@ MariaDB [(none)]> GRANT ALL PRIVILEGES ON keystone.* TO 'keystone'@'%' IDENTIFIE
 MariaDB [(none)]> FLUSH PRIVILEGES;
 MariaDB [(none)]> exit
 ```
-![1](https://user-images.githubusercontent.com/66814895/93970931-09dd7f00-fdaa-11ea-8874-220920595132.png)
+![1](https://user-images.githubusercontent.com/66814895/93977648-c721a400-fdb5-11ea-9001-1304c39e1bf9.png)
 ### 2) Keystone 설치 및 설정
 ```bash
 $ apt install keystone
