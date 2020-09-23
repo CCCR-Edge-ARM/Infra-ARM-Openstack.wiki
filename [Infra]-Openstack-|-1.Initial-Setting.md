@@ -159,7 +159,7 @@ $ apt install memcached python-memcache
 $ vi /etc/memcached.conf
 # 해당부분만 변경 및 추가
 ...
--l 192.168.1.2
+-l 192.168.0.2
 ```
 ![7](https://user-images.githubusercontent.com/66814895/93968725-3cd14400-fda5-11ea-8849-8c0de5a8cd64.png)
 ```
@@ -232,13 +232,14 @@ name: controller
 data-dir: /var/lib/etcd
 initial-cluster-state: 'new'
 initial-cluster-token: 'etcd-cluster-01'
-initial-cluster: controller=http://192.168.1.2:2380
-initial-advertise-peer-urls: http://192.168.1.2:2380
-advertise-client-urls: http://192.168.1.2:2379
+initial-cluster: controller=http://192.168.0.2:2380
+initial-advertise-peer-urls: http://192.168.0.2:2380
+advertise-client-urls: http://192.168.0.2:2379
 listen-peer-urls: http://0.0.0.0:2380
-listen-client-urls: http://192.168.1.2:2379
-
-
+listen-client-urls: http://192.168.0.2:2379
+```
+![8](https://user-images.githubusercontent.com/66814895/93968912-ad786080-fda5-11ea-97f8-2da26bf34274.png)
+```
 $ vi /lib/systemd/system/etcd.service
 # 해당부분만 변경 및 추가
 ...
@@ -268,12 +269,15 @@ LimitNOFILE=65536
 [Install]
 WantedBy=multi-user.target
 Alias=etcd2.service
-
-
+```
+![9](https://user-images.githubusercontent.com/66814895/93968986-c8e36b80-fda5-11ea-953c-1d699e7b3061.png)
+```
 $ systemctl daemon-reload
 $ systemctl enable etcd
 $ systemctl restart etcd
 ```
+![10](https://user-images.githubusercontent.com/66814895/93969028-e57fa380-fda5-11ea-84ae-1dff42035032.png)
+
 [참고링크 1](https://docs.openstack.org/ko_KR/install-guide/environment-etcd-obs.html) <br>
 [참고링크 2](https://techspertadvice.com/creating-a-highly-available-aarch64-arm64-etcd-cluster-on-raspberry-pi/)
 
@@ -293,7 +297,9 @@ network:
       gateway4: 192.168.0.1
       nameservers:
         addresses: [8.8.8.8]
-
+```
+![11](https://user-images.githubusercontent.com/66814895/93969839-c84bd480-fda7-11ea-9219-10657a647187.png)
+```
 $ netplan apply
 ```
 ### 2) Host 구성 
@@ -301,9 +307,10 @@ $ netplan apply
 $ vi /etc/hosts
 # 해당부분만 변경 및 추가
 ...
-192.168.1.2 Controller
-192.168.1.3 compute
+192.168.0.2 Controller
+192.168.0.3 compute
 ```
+![12](https://user-images.githubusercontent.com/66814895/93969835-c6821100-fda7-11ea-9d8f-eff0679b6904.png)
 ### 3) NTP 설치 및 설정
 노드 사이의 시간을 동기화 시기키 위해 설정
 ```bash
@@ -314,7 +321,9 @@ $ vi /etc/chrony/chrony.conf
 # 해당부분만 변경 및 추가
 ...
 server controller iburst
-
+```
+![13](https://user-images.githubusercontent.com/66814895/93969837-c71aa780-fda7-11ea-8af4-f4d66d7224d2.png)
+```
 $ service chrony restart
 ```
 
@@ -323,3 +332,5 @@ $ service chrony restart
 $ chronyc sources
 # compute node에서는 ntp서버가 controller를 가르켜야함
 ```
+
+![14](https://user-images.githubusercontent.com/66814895/93969838-c7b33e00-fda7-11ea-9318-2e130fd91e4b.png)
