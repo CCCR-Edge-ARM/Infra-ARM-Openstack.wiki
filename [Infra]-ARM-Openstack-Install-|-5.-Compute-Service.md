@@ -58,7 +58,8 @@ $ openstack endpoint create --region RegionOne \
 ![6](https://user-images.githubusercontent.com/66814895/94181783-efef8980-feda-11ea-96bf-212c60520513.png)
 ### 3) Nova 설치 및 설정
 ```bash
-$ apt install nova-api nova-conductor nova-novncproxy nova-scheduler
+$ apt install nova-api nova-conductor nova-consoleauth \
+  nova-novncproxy nova-scheduler
 ```
 ![7](https://user-images.githubusercontent.com/66814895/94181785-f0882000-feda-11ea-98fb-3b827481a6d7.png)
 ```
