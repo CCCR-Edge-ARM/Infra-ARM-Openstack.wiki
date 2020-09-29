@@ -276,10 +276,10 @@ password = stack
 >virt_type = qemu
 >```
 
-[Openstack 가상화 타입 확인](https://docs.openstack.org/nova/latest/user/support-matrix.html)
-```
+[Openstack 가상화 타입 확인](https://docs.openstack.org/nova/latest/user/support-matrix.html)<br>
+
 ![9](https://user-images.githubusercontent.com/66814895/94532228-8a9fed80-0278-11eb-94b5-3bb27e1eae27.png)
-```
+
 - arm64(aarch64)는 amdx86_64와 다르기 때문에 하드웨어 가속 확인 명령어가 작동하지 않음
 - Openstack에서 가상화 타입 확인을 해보면 Libvirt QEMU는 amdx86_64만 지원, Libvirt KVM은 amdx86_64, arm64(aarch64) 둘다 지원 하므로서 
 nova-compute.conf에서 virt_type을 kvm으로 설정 해주어야함
