@@ -207,11 +207,15 @@ transport_url = rabbit://openstack:stack@controller
 my_ip = 192.168.0.3
 use_neutron = true
 firewall_driver = nova.virt.firewall.NoopFirewallDriver
-
+```
+![2](https://user-images.githubusercontent.com/66814895/94532582-06019f00-0279-11eb-8ebe-7a4958c8e9ab.png)
+```
 [api]
 ...
 auth_strategy = keystone
-
+```
+![3](https://user-images.githubusercontent.com/66814895/94532214-87a4fd00-0278-11eb-804e-df9f01d9ebe0.png)
+```
 [keystone_authtoken]
 ...
 auth_url = http://controller:5000/v3
@@ -222,22 +226,30 @@ user_domain_name = Default
 project_name = service
 username = nova
 password = stack
-
+```
+![4](https://user-images.githubusercontent.com/66814895/94532215-883d9380-0278-11eb-87fc-77321972dbc7.png)
+```
 [vnc]
 ...
 enabled = true
 server_listen = 0.0.0.0
 server_proxyclient_address = 192.168.0.3
 novncproxy_base_url = http://controller:6080/vnc_auto.html
-
+```
+![5](https://user-images.githubusercontent.com/66814895/94532217-88d62a00-0278-11eb-9f63-4b6272fa55e6.png)
+```
 [glance]
 ...
 api_servers = http://controller:9292
-
+```
+![6](https://user-images.githubusercontent.com/66814895/94532220-896ec080-0278-11eb-9dfc-1b79df8f5498.png)
+```
 [oslo_concurrency]
 ...
 lock_path = /var/lib/nova/tmp
-
+```
+![7](https://user-images.githubusercontent.com/66814895/94532225-8a075700-0278-11eb-9f28-1419c7a77fc3.png)
+```
 [placement]
 ...
 region_name = RegionOne
@@ -248,8 +260,8 @@ user_domain_name = Default
 auth_url = http://controller:5000/v3
 username = placement
 password = stack
-
 ```
+![8](https://user-images.githubusercontent.com/66814895/94532226-8a075700-0278-11eb-927d-f134305690d1.png)
 ### 2) Compute Node 가상화 지원 확인
 >```bash
 ># compute Node가 가상 머신에 대한 하드웨어 가속을 지원하는지 확인
@@ -265,6 +277,9 @@ password = stack
 >```
 
 [Openstack 가상화 타입 확인](https://docs.openstack.org/nova/latest/user/support-matrix.html)
+```
+![9](https://user-images.githubusercontent.com/66814895/94532228-8a9fed80-0278-11eb-94b5-3bb27e1eae27.png)
+```
 - arm64(aarch64)는 amdx86_64와 다르기 때문에 하드웨어 가속 확인 명령어가 작동하지 않음
 - Openstack에서 가상화 타입 확인을 해보면 Libvirt QEMU는 amdx86_64만 지원, Libvirt KVM은 amdx86_64, arm64(aarch64) 둘다 지원 하므로서 
 nova-compute.conf에서 virt_type을 kvm으로 설정 해주어야함
@@ -299,15 +314,19 @@ $ service nova-compute restart
 $ . admin-openrc
 
 # compute host가 데이터베이스 안에 있는지 확인
-$ openstack compute service list --service nova-compute
 
 # compute host 탐색
 $ su -s /bin/sh -c "nova-manage cell_v2 discover_hosts --verbose" nova
-
+```
+![11](https://user-images.githubusercontent.com/66814895/94532696-292c4e80-0279-11eb-8d7c-78e7306e583d.png)
+```
+# compute host 탐색에서 확인된 unmapped compute의 값이 0이라면 수동으로 새로운 compute node를 추가해줘야함
 # 새로운 compute node를 추가
 $ nova-manage cell_v2 discover_hosts
-```
 
+$ openstack compute service list --service nova-compute
+```
+![10](https://user-images.githubusercontent.com/66814895/94532229-8bd11a80-0278-11eb-94fe-62d76683c3a5.png)
 
 ## 4. Verify operation - Controller Node -- Compute Node 확인
 ```bash
