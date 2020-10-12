@@ -11,7 +11,8 @@
 <br>
 <br>
 <br>
-3. 2에서 인스턴스 부분 구체화
+3. 2에서 인스턴스(DB, Web) 구체화
+<br>
+<br>
 
-![Untitled Diagram(2)](https://user-images.githubusercontent.com/66814895/95753687-ea68b080-0cdc-11eb-97f4-ebf7dd649201.png)
-
+![Untitled Diagram(7)](https://user-images.githubusercontent.com/66814895/95755398-54825500-0cdf-11eb-8eb3-5ff5e737eb51.png)
