@@ -74,7 +74,7 @@ $ apt install neutron-server neutron-plugin-ml2 \
 > ![8](https://user-images.githubusercontent.com/66814895/94186542-c8e88600-fee1-11ea-9f7c-9ba9335fab29.png)
 > Openstack 내의 네트워크에서는 IPv6는 사용하지 않으므로 무시하면 됨
 ```
-# nova 설정파일 수정
+# neutron 설정파일 수정
 $ vi /etc/neutron/neutron.conf
 # 해당부분만 변경 및 추가
 
