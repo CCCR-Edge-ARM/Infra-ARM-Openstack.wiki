@@ -81,6 +81,7 @@ $ sudo apt install python3-pip -y
 $ sudo update-alternatives --install /usr/bin/python python /usr/bin/python3.6 1
 
 $ update-alternatives --config python
+$ sudo -H pip3 install --upgrade pip
 ```
 ![4](https://user-images.githubusercontent.com/66814895/93967968-5e313080-fda3-11ea-9ed4-2082ae115f63.png)
 
