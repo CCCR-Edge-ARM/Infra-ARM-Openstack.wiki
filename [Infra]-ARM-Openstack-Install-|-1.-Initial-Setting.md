@@ -146,7 +146,7 @@ $ mysql_secure_installation
 ```bash
 $ apt install rabbitmq-server
 
-$ rabbitmqctl add_user openstack dkagh1.
+$ rabbitmqctl add_user openstack stack
 #rabbitmq 사용자 추가
 
 $ rabbitmqctl set_permissions openstack ".*" ".*" ".*"
