@@ -194,8 +194,6 @@ my_ip = 192.168.0.3
 auth_strategy = keystone
 enabled_backends = lvm
 glance_api_servers = http://controller:9292
-backup_driver = cinder.backup.drivers.swift
-backup_swift_url = SWIFT_URL
 ```
 ![26](https://user-images.githubusercontent.com/66814895/94535401-7cec6700-027c-11eb-8a07-ac95cf553096.png)
 ```
