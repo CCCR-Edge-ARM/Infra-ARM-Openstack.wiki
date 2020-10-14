@@ -369,10 +369,10 @@ $ service neutron-linuxbridge-agent restart
 # 뉴트론 서비스 확인
 neutron ext-list
 ```
+![35](https://user-images.githubusercontent.com/66814895/94186604-d56cde80-fee1-11ea-9a86-944f3c78502b.png)
 
-![34](https://user-images.githubusercontent.com/66814895/94186600-d4d44800-fee1-11ea-9995-f2d633411b68.png)
 ```
 # 뉴트론 에이전트 확인
 neutron agent-list
 ```
-![35](https://user-images.githubusercontent.com/66814895/94186604-d56cde80-fee1-11ea-9a86-944f3c78502b.png)
+![34](https://user-images.githubusercontent.com/66814895/94186600-d4d44800-fee1-11ea-9995-f2d633411b68.png)
