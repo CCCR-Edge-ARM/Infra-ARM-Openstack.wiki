@@ -276,7 +276,7 @@ $ apt install neutron-linuxbridge-agent
 ```
 ![25](https://user-images.githubusercontent.com/66814895/94186581-d0a82a80-fee1-11ea-9a03-0c84f8071c22.png)
 ```
-# nova 설정파일 수정
+# neutron 설정파일 수정
 $ vi /etc/neutron/neutron.conf
 # 해당부분만 변경 및 추가
 
