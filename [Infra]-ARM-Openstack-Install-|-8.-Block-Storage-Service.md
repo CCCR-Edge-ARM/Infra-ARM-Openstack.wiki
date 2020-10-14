@@ -190,7 +190,7 @@ connection = mysql+pymysql://cinder:stack@controller/cinder
 [DEFAULT]
 ...
 transport_url = rabbit://openstack:stack@controller
-my_ip = 192.168.123.22
+my_ip = 192.168.0.3
 auth_strategy = keystone
 enabled_backends = lvm
 glance_api_servers = http://controller:9292
