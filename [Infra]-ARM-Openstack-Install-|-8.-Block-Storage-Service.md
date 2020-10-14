@@ -6,7 +6,7 @@
 $ mysql
 
 MariaDB [(none)]> CREATE DATABASE cinder;
-MariaDB [(none)]> GRANT ALL PRIVILEGES ON cinder.* TO 'cinder'@'localhost' IDENTIFIED BY 'dkagh1';
+MariaDB [(none)]> GRANT ALL PRIVILEGES ON cinder.* TO 'cinder'@'localhost' IDENTIFIED BY 'stack';
 MariaDB [(none)]> GRANT ALL PRIVILEGES ON cinder.* TO 'cinder'@'%' IDENTIFIED BY 'stack';
 MariaDB [(none)]> FLUSH PRIVILEGES;
 MariaDB [(none)]> exit
