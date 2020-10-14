@@ -104,6 +104,7 @@ lock_path = /var/lib/cinder/tmp
 ```
 ![15](https://user-images.githubusercontent.com/66814895/94535366-765def80-027c-11eb-9df2-d7606bca9590.png)
 ```
+# compute Node
 $ vi /etc/nova/nova.conf
 # 해당부분만 변경 및 추가
 ...
