@@ -300,7 +300,8 @@ network:
       nameservers:
         addresses: [8.8.8.8]
 ```
-![11](https://user-images.githubusercontent.com/66814895/93969839-c84bd480-fda7-11ea-9219-10657a647187.png)
+
+![12](https://user-images.githubusercontent.com/66814895/93969835-c6821100-fda7-11ea-9d8f-eff0679b6904.png)
 ```
 $ netplan apply
 ```
@@ -309,10 +310,10 @@ $ netplan apply
 $ vi /etc/hosts
 # 해당부분만 변경 및 추가
 ...
-192.168.0.2 Controller
+192.168.0.2 controller
 192.168.0.3 compute
 ```
-![12](https://user-images.githubusercontent.com/66814895/93969835-c6821100-fda7-11ea-9d8f-eff0679b6904.png)
+![11](https://user-images.githubusercontent.com/66814895/93969839-c84bd480-fda7-11ea-9219-10657a647187.png)
 ### 3) NTP 설치 및 설정
 노드 사이의 시간을 동기화 시기키 위해 설정
 ```bash
