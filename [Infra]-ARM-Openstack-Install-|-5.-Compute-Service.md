@@ -302,6 +302,14 @@ $ sudo adduser $USER kvm
 
 $ kvm-ok
 
+# [solved] UEFI not supported 이슈
+
+$ sudo add-apt-repository -y cloud-archive:stein
+
+$ sudo apt update
+
+$ sudo apt install -y virt-manager qemu-efi
+
 ### 5) Nova 재시작
 ```bash
 $ service nova-compute restart
